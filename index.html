@@ -2011,7 +2011,7 @@ const DATA={
 "Place": "Library",
 "Clue": "Librarian: \"Someone read the Doctor's herb book at my desk at midday. It wasn't (excluded), they were helping me shelve books then.\"",
 "Clarity": "Medium",
-"Fixed text": "No",
+"Fixed text": "Yes ((excluded) can't be the Doctor)",
 "Blocks": ""
 },
 {
@@ -2099,7 +2099,7 @@ const DATA={
 "Place": "Hallway",
 "Clue": "Head of household: \"(excluded) told me this morning they haven't felt this well in years. They've stopped taking the Doctor's remedies.\"",
 "Clarity": "Medium",
-"Fixed text": "Yes",
+"Fixed text": "Yes ((excluded) can't be the Doctor)",
 "Blocks": ""
 },
 {
@@ -2790,7 +2790,7 @@ const DATA={
 "ID": "D4",
 "Form": "Witness",
 "Place": "Infirmary",
-"Clue": "Doctor: \"(excluded) has a rash from the new soap. I've told them to keep away from bath water until it's gone.\"",
+"Clue": "Doctor: \"(excluded) can't use the new soap, it gives them a rash. I've told them to keep away from bath water until I've made a milder one.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes",
 "Blocks": "Bath"
@@ -3001,7 +3001,7 @@ const DATA={
 "Place": "Kitchen",
 "Clue": "Chef: \"(excluded) burned their hands on my bread oven this morning. I put cold butter on it. The Doctor says that was wrong.\"",
 "Clarity": "Medium",
-"Fixed text": "Yes ((excluded) can only be someone with the tag Strong)",
+"Fixed text": "Yes ((excluded) can only be someone with the tag Strong; (excluded) can't be the Doctor)",
 "Blocks": "Hands, Writing, Lifting"
 },
 {
@@ -3450,7 +3450,7 @@ const DATA={
 "Suspect tags": "Head of household",
 "Victim tags": "Any",
 "Clues": "Witness: \"(Victim) found out that (Suspect) let a stranger into the castle last week, and threatens to tell the King.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Victim is not the King"
 },
 {
 "Motive": "Unfit for the crown",
@@ -3478,7 +3478,7 @@ const DATA={
 "Suspect tags": "Queen",
 "Victim tags": "Any",
 "Clues": "Witness: \"(Victim) keeps pushing the King to march on (Suspect)'s homeland.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Victim is not the King"
 },
 {
 "Motive": "Next on the table",
@@ -3513,7 +3513,7 @@ const DATA={
 "Suspect tags": "Reads",
 "Victim tags": "Any",
 "Clues": "Witness: \"(Victim) caught (Suspect) reading a forbidden book of dark magic, and wants to tell the King.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Suspect is not the King; Victim is not the King"
 },
 {
 "Motive": "Secret in the archives",
@@ -3541,7 +3541,7 @@ const DATA={
 "Suspect tags": "Any",
 "Victim tags": "Queen",
 "Clues": "Witness: \"(Suspect) says (Victim) has the King wrapped around her finger, and the whole realm with him.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Suspect is not the King"
 },
 {
 "Motive": "A king for the people",
@@ -3583,7 +3583,7 @@ const DATA={
 "Suspect tags": "Staff OR Heir",
 "Victim tags": "Any",
 "Clues": "Witness: \"(Victim) knows (Suspect) forged the King's seal on a royal decree.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Victim is not the King"
 },
 {
 "Motive": "The chef's insult",
@@ -3639,7 +3639,7 @@ const DATA={
 "Suspect tags": "Any",
 "Victim tags": "Writes",
 "Clues": "Letter from (Victim) to the King: \"(Suspect) is having a secret affair. You deserve to know.\"",
-"Condition": "Suspect is not the King"
+"Condition": "Suspect is not the King; Victim is not the King"
 },
 {
 "Motive": "The search",
@@ -3751,7 +3751,7 @@ const DATA={
 "Suspect tags": "Any",
 "Victim tags": "Head Guard",
 "Clues": "Witness: \"(Victim) caught (Suspect) sneaking out of the castle last night. He's telling the King tomorrow.\"",
-"Condition": "Witness is not Suspect or Victim"
+"Condition": "Witness is not Suspect or Victim; Suspect is not the King"
 },
 {
 "Motive": "The salted tea",
@@ -4210,13 +4210,13 @@ const DATA={
 "To": "22:00",
 "Alibi tag": "Outside",
 "Alibi place": "",
-"Clues": "Chef: \"I'm off to the village market tonight for fresh ingredients. Don't expect me back before ten.\" OR Note on the kitchen door: \"Gone to the market for ingredients. Back late. – Chef\"",
+"Clues": "Chef: \"I'm off to the village market tonight for fresh ingredients. Don't expect me back before ten.\" OR Note on the kitchen door: \"Tonight from six: at the village market for ingredients. Back around ten. – Chef\"",
 "Condition": "",
 "Needs": "Hands"
 },
 {
 "Activity / Alibi": "Sick",
-"Characters": "Any",
+"Characters": "Any, but not Doctor",
 "From": "00:00",
 "To": "24:00",
 "Alibi tag": "Inside",
@@ -4359,7 +4359,7 @@ const DATA={
 },
 {
 "Activity / Alibi": "Reading in the library",
-"Characters": "Reads",
+"Characters": "Reads, but not Librarian",
 "From": "17:00",
 "To": "20:00",
 "Alibi tag": "Inside",
@@ -5596,7 +5596,7 @@ const DATA={
 {
 "name": "Ordered supper",
 "tags": "Early to bed",
-"cond": "",
+"cond": "Chef is not the Suspect",
 "form": "Witness",
 "place": "Kitchen",
 "clue": "Chef: \"(Suspect) wants a big supper kept warm for them tonight. Odd, for someone who's going to bed early.\""
@@ -6438,8 +6438,8 @@ const DATA={
 {
 "name": "Ink stains",
 "chars": "Writes, but not Librarian, Suspect, Victim or Witness",
-"susp": "(Witness): \"(character) has ink all over their fingers.\"",
-"expl": "Librarian: \"(character) is copying a book for me. Ink everywhere, every day.\"",
+"susp": "(Witness): \"(character) had ink all over their fingers this morning.\"",
+"expl": "Librarian: \"(character) copied a page for me this morning. Ink everywhere.\"",
 "needs": "Writing, Sight"
 },
 {
@@ -6500,7 +6500,7 @@ const DATA={
 },
 {
 "name": "The royal will",
-"chars": "Writes, but not Head of household, Suspect, Victim or Witness",
+"chars": "Writes, but not King, Head of household, Suspect, Victim or Witness",
 "susp": "(Witness): \"(character) asked me who inherits what when the King dies.\"",
 "expl": "Head of household: \"(character) is writing a history of the royal family. Every detail matters to them.\"",
 "needs": "Writing, Sight"
@@ -6549,7 +6549,7 @@ const DATA={
 },
 {
 "name": "Torn pages",
-"chars": "Any but Suspect, Victim, Witness or Explainer",
+"chars": "Any but King, Suspect, Victim, Witness or Explainer",
 "susp": "(Witness): \"(character) was tearing pages out of a library book.\"",
 "expl": "(Explainer): \"(character) is making a book of old drawings as a gift for the King's birthday.\"",
 "needs": "Hands"
@@ -6626,7 +6626,7 @@ const DATA={
 },
 {
 "name": "Burning papers",
-"chars": "Writes, but not Ruler, Suspect, Victim, Witness or Explainer",
+"chars": "Writes, but not Ruler, Prince, Suspect, Victim, Witness or Explainer",
 "susp": "(Witness): \"(character) was burning papers in the fireplace this morning.\"",
 "expl": "(Explainer): \"(character) burned their old school reports. The Prince found them and was reading them out loud.\"",
 "needs": "Writing"
@@ -6795,7 +6795,7 @@ const DATA={
 {
 "name": "Blood on the sleeve",
 "chars": "Any but Chef, Suspect, Victim or Witness",
-"susp": "(Witness): \"(character) had blood on their sleeve at lunch.\"",
+"susp": "(Witness): \"(character) had blood all over their hands this morning.\"",
 "expl": "Chef: \"(character) helped me pluck and gut the pheasants this morning. Messy work.\"",
 "needs": "Hands"
 },
@@ -7419,6 +7419,7 @@ const AL=DATA.alibis.map((a,i)=>{const cond=a.Condition||'';const who=a.Characte
     else if(m=sg.match(/bedroom door only if the character has the tag (.+)$/i))varTag=m[1].trim();}
   if(toks.every(t=>byName(t))){list2=toks.map(byName);elig=list2.filter(c=>c!==partner);}
   else if(pkey==='partner')elig=CH.filter(tagExpr(toks[0]));
+  else if(/\bbut\b/i.test(who))elig=CH.filter(tagExpr(who)); // "Staff, but not Head of household": the but-not part counts too
   else elig=CH.filter(c=>toks.some(t=>is(c,t)));
   return {id:'AL'+i,name:a['Activity / Alibi'],who,elig,list2,from:hr(a.From),to:hr(a.To),fromTxt:a.From,toTxt:a.To,tag:a['Alibi tag'],place:a['Alibi place'],
     variants:a.Clues.split(/\s+OR\s+|\s+AND\/OR\s+/),cond,partner,ppool,pkey,needsSick,notMethod,varTag,needs:parseNeeds(a.Needs)};});
@@ -7584,11 +7585,11 @@ function attempt(r,forceMethod){
     m.noAlibiNames.forEach(n=>noAlibi.add(n));
     if(m.listNoAlibi&&eff.names)eff.names.filter(n=>n!==d.name&&n!==s.name).forEach(n=>noAlibi.add(n));
     if(g.g==='A'&&(M.kind==='plan'||M.kind==='solo'))eff={type:'list',rol:'s',names:[s.name],planA:true};
-    let mtext=fill(m.Clue,v),msi=null;if(/^\(Witness\):/.test(mtext)){msi=slot([d,s],'w');mtext=mtext.replace(/^\(Witness\):/,MK(msi)+':');}
+    let mtext=fill(m.Clue,v),msi=null;if(/^\(Witness\):/.test(mtext)){msi=slot([d,s,...namesIn(m.Clue.replace(/\([^)]*\)/g,'')),...(eff.type==='excluded'?eff.names:[])],'w');mtext=mtext.replace(/^\(Witness\):/,MK(msi)+':');}
     add({cat:'Method',group:g.g,form:m.Form,place:m.Place==='(place of murder)'?place:m.Place,text:mtext,slot:msi,srcName:'Method Clues · '+M.name+' · '+m.ID,eff,speaker:spk,blocks:eff.type==='excluded'&&m.blocks.length?m.blocks:null});}
   // motives
   const motiveClue=(m,x,y,herring)=>{let t=fill(m.clue,{suspect:x.name,victim:y.name,heir:x.name});let si=null;
-    if(/^Witness:/.test(t)){si=slot([x,y],'w');t=t.replace(/^Witness:/,MK(si)+':');}
+    if(/^Witness:/.test(t)){si=slot([x,y,...namesIn(t)],'w');t=t.replace(/^Witness:/,MK(si)+':');}
     return add({cat:'Motive',form:si!==null?'Witness':'',place:'',text:t,srcName:'Motives · '+m.name,eff:{type:'motive',d:x.name,s:y.name},herring,slot:si});};
   motiveClue(mot,d,s,false);
   const HP=[];for(const x of inn)for(const y of CH){if(y===x)continue;for(const m of MOT)if(motiveFits(m,x,y))HP.push({x,y,m});}
