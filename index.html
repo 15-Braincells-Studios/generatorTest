@@ -175,7 +175,7 @@ td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:13p
   </div>
   <div class="rules">
     <div class="rule"><b>Tags</b><span>Every tag column counts, including Tag 12 (sex). A character's name also works as a tag. "A OR B" means one of the two is enough, "A AND B" means both are needed, and "X, but not Y, Z" or "Any but Y" leaves out Y and Z. The words Suspect, Victim, Witness and Explainer in those lists are already handled by the generator.</span></div>
-    <div class="rule"><b>Method place</b><span>"Small room 1–4 (random)" becomes Small room 1, 2, 3 or 4, picked per level.</span></div>
+    <div class="rule"><b>Method place</b><span>"A, B or C (random)" becomes one of those rooms, picked per level (the secret meeting: one of the four storage rooms).</span></div>
     <div class="rule"><b>Murderer and victim</b><span>The murderer matches the method's Suspect tags and the victim its Victim tags. A motive must fit between the two, including its condition ("same role tag", "different sex", "Suspect is not the King").</span></div>
     <div class="rule"><b>Clue Groups</b><span>Each group is rolled against its Show chance. If it hits, one random clue from that group and method goes into the level. Clues with "X is not the Suspect" or "X is not the Victim" in Fixed text are skipped when that rule would be broken.</span></div>
     <div class="rule"><b>(excluded) and its limits</b><span>(excluded) names 1–2 innocent characters who are ruled out. If Fixed text limits it ("can't be the Chef or the Head of household", "can only be the King or the Queen", "can only be someone without Drinks tea"), the generator only picks from that group.</span></div>
@@ -375,7 +375,7 @@ const DATA={
 {
 "Method": "Poisoned wine",
 "Time": "Between 17:45 and 18:30, in steps of 5 minutes",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Suspect tags": "Any",
 "Victim tags": "Drinks",
 "Clues": "See tab \"Method Clues\"",
@@ -384,7 +384,7 @@ const DATA={
 {
 "Method": "Lured to a secret meeting",
 "Time": "Between 18:15 and 19:00, in steps of 5 minutes",
-"Place": "Small room 1–4 (random)",
+"Place": "First small storage, Second small storage, First big storage or Second big storage (random)",
 "Suspect tags": "Writes",
 "Victim tags": "Reads",
 "Clues": "See tab \"Method Clues\"",
@@ -557,7 +557,7 @@ const DATA={
 "ID": "A1",
 "Form": "Note",
 "Place": "Hallway",
-"Clue": "Royal dinner tonight at (time of murder) in the dining room.",
+"Clue": "Royal dinner tonight at (time of murder) in the dining hall.",
 "Clarity": "Clear",
 "Fixed text": "No",
 "Blocks": ""
@@ -578,7 +578,7 @@ const DATA={
 "Group": "A",
 "ID": "A3",
 "Form": "Document",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Clue": "Menu for tonight's royal dinner, to be served at (time of murder).",
 "Clarity": "Clear",
 "Fixed text": "No",
@@ -600,7 +600,7 @@ const DATA={
 "Group": "A",
 "ID": "A5",
 "Form": "Visual",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Clue": "The table is already set for dinner. A small card on the King's plate reads \"(time of murder)\".",
 "Clarity": "Vague",
 "Fixed text": "No",
@@ -611,7 +611,7 @@ const DATA={
 "Group": "A",
 "ID": "A6",
 "Form": "Witness",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Clue": "Princess: \"Dinner at (time of murder) again. Father won't wait a single minute for anyone.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Princess is not the Suspect)",
@@ -666,7 +666,7 @@ const DATA={
 "Group": "B",
 "ID": "B5",
 "Form": "Witness",
-"Place": "Entrance Hall",
+"Place": "Entrance hall",
 "Clue": "Head Guard: \"Someone took the nightshade berries from the alchemy room. Nasty stuff.\"",
 "Clarity": "Vague",
 "Fixed text": "Yes",
@@ -755,7 +755,7 @@ const DATA={
 "ID": "C4",
 "Form": "Witness",
 "Place": "Guards room",
-"Clue": "Head Guard: \"My men keep an eye on the dining room before a royal dinner. Only (partial list) went in there this afternoon.\"",
+"Clue": "Head Guard: \"My men keep an eye on the dining hall before a royal dinner. Only (partial list) went in there this afternoon.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Head Guard is not the Suspect)",
 "Blocks": ""
@@ -765,7 +765,7 @@ const DATA={
 "Group": "D",
 "ID": "D1",
 "Form": "Document",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Clue": "Seating plan: wine to be poured for (list).",
 "Clarity": "Clear",
 "Fixed text": "No (people on the list get no other alibi)",
@@ -776,7 +776,7 @@ const DATA={
 "Group": "D",
 "ID": "D3",
 "Form": "Witness",
-"Place": "Dining room",
+"Place": "Dining hall",
 "Clue": "Head of household: \"Juice for the princess. She never drinks wine.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes",
@@ -1227,7 +1227,7 @@ const DATA={
 "Group": "C",
 "ID": "C3",
 "Form": "Witness",
-"Place": "Entrance",
+"Place": "Entrance hall",
 "Clue": "Head Guard: \"Today I saw (partial list) up at the parlor gallery.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Head Guard is not the Suspect)",
@@ -1712,7 +1712,7 @@ const DATA={
 "ID": "B5",
 "Form": "Witness",
 "Place": "Hallway",
-"Clue": "Head of household: \"Someone moved the big candelabra away from the throne room gallery. It's dark up there in the evenings now.\"",
+"Clue": "Head of household: \"Someone asked me to leave the throne room gallery unlit tonight.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Head of household is not the Suspect)",
 "Blocks": ""
@@ -1744,10 +1744,10 @@ const DATA={
 "Group": "C",
 "ID": "C2",
 "Form": "Witness",
-"Place": "Dining room",
-"Clue": "King: \"(partial list) rode out hunting with me this morning.\"",
+"Place": "Dining hall",
+"Clue": "King: \"(partial list) rode out hunting with me this morning. All great shots.\"",
 "Clarity": "Medium",
-"Fixed text": "Yes",
+"Fixed text": "Yes (King is not the Suspect)",
 "Blocks": ""
 },
 {
@@ -2225,6 +2225,17 @@ const DATA={
 },
 {
 "Method": "Ambushed on the forest road",
+"Group": "B",
+"ID": "B7",
+"Form": "Witness",
+"Place": "Guards room",
+"Clue": "Head Guard: \"Someone asked me whether my lookout on the tower can see the forest road after dark. Not a thing, I said.\"",
+"Clarity": "Medium",
+"Fixed text": "Yes (Head Guard is not the Suspect)",
+"Blocks": ""
+},
+{
+"Method": "Ambushed on the forest road",
 "Group": "C",
 "ID": "C1",
 "Form": "Witness",
@@ -2669,7 +2680,7 @@ const DATA={
 "ID": "B4",
 "Form": "Witness",
 "Place": "Hallway",
-"Clue": "Princess: \"Is there a window that looks into (place of murder)? That's what I was asked today. None, I said. Why would anyone want to look in there?\"",
+"Clue": "Princess: \"Can anyone see into (place of murder) from outside? That's what I was asked today. Only the birds, I said. Why would anyone want to look in there?\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Princess is not the Suspect)",
 "Blocks": ""
@@ -2878,7 +2889,7 @@ const DATA={
 "ID": "B2",
 "Form": "Witness",
 "Place": "Hallway",
-"Clue": "Head of household: \"Someone cut the cord off the curtains in the guest room. A clean cut, too.\"",
+"Clue": "Head of household: \"Someone cut the cord off the curtains in the guest bedroom. A clean cut, too.\"",
 "Clarity": "Vague",
 "Fixed text": "Yes (Head of household is not the Suspect)",
 "Blocks": ""
@@ -3197,7 +3208,7 @@ const DATA={
 "ID": "C2",
 "Form": "Witness",
 "Place": "Guards room",
-"Clue": "Head Guard: \"My men walked past the study all day. Only (partial list) went in.\"",
+"Clue": "Head Guard: \"My men stood guard in the throne room all day. Only (partial list) went into the study.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes (Head Guard is not the Suspect)",
 "Blocks": ""
@@ -3251,7 +3262,7 @@ const DATA={
 "Group": "D",
 "ID": "D3",
 "Form": "Witness",
-"Place": "Small ball room",
+"Place": "Parlor",
 "Clue": "Queen: \"(excluded) wanted the study tonight, and I said no. The ball comes first.\"",
 "Clarity": "Medium",
 "Fixed text": "Yes ((excluded) can't be the King or the Queen; (excluded) gets no alibi in the Study room; (excluded) is not on the (partial list))",
@@ -4308,8 +4319,8 @@ const DATA={
 "From": "17:00",
 "To": "23:00",
 "Alibi tag": "Inside",
-"Alibi place": "Entrance",
-"Clues": "Head Guard: \"I have the night watch at the entrance tonight.\" OR Duty roster: \"Night watch at the entrance tonight: the Head Guard.\"",
+"Alibi place": "Entrance hall",
+"Clues": "Head Guard: \"I have the night watch in the entrance hall tonight.\" OR Duty roster: \"Night watch in the entrance hall tonight: the Head Guard.\"",
 "Condition": "",
 "Needs": "Sight, Hands"
 },
@@ -4407,8 +4418,8 @@ const DATA={
 "From": "17:00",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Ballroom",
-"Clues": "Princess: \"I'm rehearsing my dance in the ballroom until eight. Everyone will be watching me.\"",
+"Alibi place": "Throne room",
+"Clues": "Princess: \"I'm rehearsing my dance in the throne room until eight. Everyone will be watching me.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4418,7 +4429,7 @@ const DATA={
 "From": "18:00",
 "To": "23:00",
 "Alibi tag": "Inside",
-"Alibi place": "Dining room",
+"Alibi place": "Dining hall",
 "Clues": "King: \"Tonight I dine with my old war comrades! We'll be at it until late.\"",
 "Condition": "",
 "Needs": "Wine, Hands"
@@ -4473,8 +4484,8 @@ const DATA={
 "From": "17:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "Head of household: \"Guests arrive tomorrow. I'll be preparing the guest rooms until nine.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "Head of household: \"Guests arrive tomorrow. I'll be preparing the guest bedroom until nine.\"",
 "Condition": "",
 "Needs": "Hands"
 },
@@ -4506,8 +4517,8 @@ const DATA={
 "From": "17:00",
 "To": "19:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Princess: \"The ladies of the court are coming for tea in the small ball room tonight. I'll hear all the news first.\"",
+"Alibi place": "Parlor",
+"Clues": "Princess: \"The ladies of the court are coming for tea in the parlor tonight. I'll hear all the news first.\"",
 "Condition": "Not with the method Crushed by the chandelier",
 "Needs": "Hands"
 },
@@ -4583,8 +4594,8 @@ const DATA={
 "From": "17:00",
 "To": "22:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Prince: \"Some lords invited me to a game of cards in the small ball room tonight.\"",
+"Alibi place": "Parlor",
+"Clues": "Prince: \"Some lords invited me to a game of cards in the parlor tonight.\"",
 "Condition": "",
 "Needs": "Hands, Sight"
 },
@@ -4594,8 +4605,8 @@ const DATA={
 "From": "18:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Queen: \"The ambassador's wife joins me for supper in the small ball room tonight. Diplomacy never sleeps.\"",
+"Alibi place": "Dining hall",
+"Clues": "Queen: \"The ambassador's wife joins me for supper in the dining hall tonight. Diplomacy never sleeps.\"",
 "Condition": "",
 "Needs": "Hands"
 },
@@ -4638,7 +4649,7 @@ const DATA={
 "From": "18:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Dining room",
+"Alibi place": "Dining hall",
 "Clues": "Chef: \"Tonight the King tastes my banquet menu. Seven courses, each one a masterpiece.\"",
 "Condition": "King is busy too",
 "Needs": "Wine, Hands"
@@ -4693,8 +4704,8 @@ const DATA={
 "From": "17:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "Doctor: \"A colleague from the capital is visiting. We'll be talking medicine in the guest room until nine.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "Doctor: \"A colleague from the capital is visiting. We'll be talking medicine in the guest bedroom until nine.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4715,8 +4726,8 @@ const DATA={
 "From": "18:00",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Princess: \"My singing master comes at six. I'll be in the small ball room until eight, and everyone will hear me.\"",
+"Alibi place": "Parlor",
+"Clues": "Princess: \"My singing master comes at six. I'll be in the parlor until eight, and everyone will hear me.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4792,8 +4803,8 @@ const DATA={
 "From": "17:00",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "(character): \"(Partner) has challenged me to chess in the small ball room tonight. It'll take hours.\"",
+"Alibi place": "Parlor",
+"Clues": "(character): \"(Partner) has challenged me to chess in the parlor tonight. It'll take hours.\"",
 "Condition": "Partner is busy too",
 "Needs": "Sight, Hands"
 },
@@ -4858,8 +4869,8 @@ const DATA={
 "From": "17:30",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Princess: \"Mother and I are embroidering the banner for the ball tonight, in the small ball room.\"",
+"Alibi place": "Parlor",
+"Clues": "Princess: \"Mother and I are embroidering the banner for the ball tonight, in the parlor.\"",
 "Condition": "Queen is busy too",
 "Needs": "Hands, Sight"
 },
@@ -4957,8 +4968,8 @@ const DATA={
 "From": "17:30",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Queen: \"The musicians play for me in the small ball room tonight. I choose every piece for the ball myself, and that takes until nine.\"",
+"Alibi place": "Parlor",
+"Clues": "Queen: \"The musicians play for me in the parlor tonight. I choose every piece for the ball myself, and that takes until nine.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4968,8 +4979,8 @@ const DATA={
 "From": "17:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "Prince: \"I have to know my speech for the ball by heart. I'll be pacing up and down the guest room until nine, where nobody can hear me.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "Prince: \"I have to know my speech for the ball by heart. I'll be pacing up and down the guest bedroom until nine, where nobody can hear me.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4979,8 +4990,8 @@ const DATA={
 "From": "18:00",
 "To": "24:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Princess: \"My friends from the capital are staying tonight. We'll be in the small ball room until midnight, and nobody else is invited.\"",
+"Alibi place": "Parlor",
+"Clues": "Princess: \"My friends from the capital are staying tonight. We'll be in the parlor until midnight, and nobody else is invited.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -4990,8 +5001,8 @@ const DATA={
 "From": "17:30",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "(character): \"A merchant brought twelve new teas from the east. I'm tasting every one of them in the small ball room tonight.\"",
+"Alibi place": "Parlor",
+"Clues": "(character): \"A merchant brought twelve new teas from the east. I'm tasting every one of them in the parlor tonight.\"",
 "Condition": "Not with the method Crushed by the chandelier",
 "Needs": "Hands"
 },
@@ -5001,8 +5012,8 @@ const DATA={
 "From": "17:00",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Ballroom",
-"Clues": "(character): \"I've been asked to help carry the banquet tables into the ballroom tonight. Heavy work, until eight.\"",
+"Alibi place": "Throne room",
+"Clues": "(character): \"I've been asked to help carry the banquet tables into the throne room tonight. Heavy work, until eight.\"",
 "Condition": "",
 "Needs": "Lifting, Hands"
 },
@@ -5012,8 +5023,8 @@ const DATA={
 "From": "18:00",
 "To": "20:30",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "(character): \"The royal tailor measures me for the ball tonight, in the guest room. He takes hours.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "(character): \"The royal tailor measures me for the ball tonight, in the guest bedroom. He takes hours.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -5034,8 +5045,8 @@ const DATA={
 "From": "17:30",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "(character): \"(Partner) and I are practising our duet for the ball in the small ball room tonight. Until eight.\"",
+"Alibi place": "Parlor",
+"Clues": "(character): \"(Partner) and I are practising our duet for the ball in the parlor tonight. Until eight.\"",
 "Condition": "Partner is busy too",
 "Needs": "None"
 },
@@ -5221,8 +5232,8 @@ const DATA={
 "From": "18:00",
 "To": "20:00",
 "Alibi tag": "Inside",
-"Alibi place": "Small ball room",
-"Clues": "Queen: \"The gardener brings me every flower he has tonight, in the small ball room. I choose the ones for the ball myself.\"",
+"Alibi place": "Parlor",
+"Clues": "Queen: \"The gardener brings me every flower he has tonight, in the parlor. I choose the ones for the ball myself.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -5232,8 +5243,8 @@ const DATA={
 "From": "17:30",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "Prince: \"I promised the orphanage a box of mended toys by tomorrow. I'll be gluing wooden horses in the guest room until nine.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "Prince: \"I promised the orphanage a box of mended toys by tomorrow. I'll be gluing wooden horses in the guest bedroom until nine.\"",
 "Condition": "",
 "Needs": "Hands"
 },
@@ -5287,8 +5298,8 @@ const DATA={
 "From": "18:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "(character): \"The court painter wants me for my portrait tonight, in the guest room. I'm not to move until nine.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "(character): \"The court painter wants me for my portrait tonight, in the guest bedroom. I'm not to move until nine.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -5364,8 +5375,8 @@ const DATA={
 "From": "17:30",
 "To": "20:30",
 "Alibi tag": "Inside",
-"Alibi place": "Entrance",
-"Clues": "Head Guard: \"The gate chains are rusting. Tonight I oil every link myself, at the entrance, until half past eight.\"",
+"Alibi place": "Entrance hall",
+"Clues": "Head Guard: \"The gate chains are rusting. Tonight I oil every link myself, in the entrance hall, until half past eight.\"",
 "Condition": "",
 "Needs": "Hands"
 },
@@ -5375,8 +5386,8 @@ const DATA={
 "From": "18:00",
 "To": "21:00",
 "Alibi tag": "Inside",
-"Alibi place": "Guest room",
-"Clues": "Librarian: \"A scholar from my homeland arrives tonight. We'll be talking in the guest room until nine.\"",
+"Alibi place": "Guest bedroom",
+"Clues": "Librarian: \"A scholar from my homeland arrives tonight. We'll be talking in the guest bedroom until nine.\"",
 "Condition": "",
 "Needs": "None"
 },
@@ -5412,6 +5423,50 @@ const DATA={
 "Clues": "Doctor: \"Tonight I teach the maids how to dress a wound. In the staff room, from six until eight.\"",
 "Condition": "",
 "Needs": "Hands"
+},
+{
+"Activity / Alibi": "Stargazing on the tower",
+"Characters": "Reads, but not Librarian",
+"From": "18:00",
+"To": "22:00",
+"Alibi tag": "Inside",
+"Alibi place": "Top of the tower",
+"Clues": "(character): \"The Librarian says there's a comet tonight. I'll watch it from the window at the top of the tower until ten.\"",
+"Condition": "",
+"Needs": "Sight"
+},
+{
+"Activity / Alibi": "Rat traps in the basement",
+"Characters": "Staff, but not Head of household",
+"From": "17:00",
+"To": "20:00",
+"Alibi tag": "Inside",
+"Alibi place": "Basement",
+"Clues": "(character): \"The Head of household asked me to set rat traps in the basement tonight. Every corner, until eight.\"",
+"Condition": "",
+"Needs": "Hands"
+},
+{
+"Activity / Alibi": "Repairing the food lift",
+"Characters": "Weapons master",
+"From": "17:30",
+"To": "20:30",
+"Alibi tag": "Inside",
+"Alibi place": "Kitchen storage",
+"Clues": "Weapons master: \"The rope of the food lift is fraying. Tonight I splice in a new one, until half past eight.\"",
+"Condition": "",
+"Needs": "Hands"
+},
+{
+"Activity / Alibi": "Counting the storages",
+"Characters": "Head of household",
+"From": "17:00",
+"To": "20:00",
+"Alibi tag": "Inside",
+"Alibi place": "First big storage",
+"Clues": "Head of household: \"Tonight I count every jar and sack in the storages. That takes until eight.\"",
+"Condition": "Not with the method Lured to a secret meeting",
+"Needs": "Writing, Sight"
 }
 ],
 "contraGeneral": [
@@ -5492,7 +5547,7 @@ const DATA={
 "tags": "Outside",
 "cond": "Head Guard is not the Suspect; nobody else has an Outside alibi",
 "form": "Witness",
-"place": "Entrance",
+"place": "Entrance hall",
 "clue": "Head Guard: \"Nobody is on my list to leave through the gate tonight.\""
 },
 {
@@ -5614,15 +5669,15 @@ const DATA={
 "tags": "Dance rehearsal",
 "cond": "",
 "form": "Note",
-"place": "Ballroom door",
-"clue": "Note on the ballroom door: \"Dance rehearsal cancelled tonight.\""
+"place": "Throne room door",
+"clue": "Note on the throne room door: \"Dance rehearsal cancelled tonight.\""
 },
 {
 "name": "Comrades can't come",
 "tags": "Feast with old comrades",
 "cond": "",
 "form": "Document",
-"place": "Dining room",
+"place": "Dining hall",
 "clue": "Letter: \"Your Majesty, your old comrades-in-arms regret that they cannot come to the feast tonight.\""
 },
 {
@@ -6023,7 +6078,7 @@ const DATA={
 "cond": "",
 "form": "Witness",
 "place": "Kitchen",
-"clue": "Chef: \"The name cards for the banquet are finished. I saw the whole stack go into the ballroom this morning.\""
+"clue": "Chef: \"The name cards for the banquet are finished. The Head of household showed me the whole stack this morning.\""
 },
 {
 "name": "The farmers made peace",
@@ -6064,14 +6119,6 @@ const DATA={
 "form": "Witness",
 "place": "Kitchen",
 "clue": "Chef: \"The tea merchant sold his last leaf in the village this morning. He left for the harbour with an empty cart.\""
-},
-{
-"name": "Tables already in place",
-"tags": "Carrying the banquet tables",
-"cond": "Nobody else has the alibi Carrying the banquet tables",
-"form": "Witness",
-"place": "Hallway",
-"clue": "Head of household: \"The banquet tables were carried into the ballroom this morning. They're already laid.\""
 },
 {
 "name": "The tailor is done",
@@ -6246,7 +6293,7 @@ const DATA={
 "tags": "The village choir",
 "cond": "Head Guard is not the Suspect; nobody else has the alibi The village choir",
 "form": "Witness",
-"place": "Entrance",
+"place": "Entrance hall",
 "clue": "Head Guard: \"The village choir left for the capital this morning, the whole cart of them. I opened the gate myself.\""
 },
 {
@@ -6286,7 +6333,7 @@ const DATA={
 "tags": "Evening mass",
 "cond": "Head Guard is not the Suspect; nobody else has the alibi Evening mass",
 "form": "Witness",
-"place": "Entrance",
+"place": "Entrance hall",
 "clue": "Head Guard: \"The village priest is in bed with a fever. There's no mass tonight. The bell-ringer told me at the gate this morning.\""
 },
 {
@@ -6298,12 +6345,12 @@ const DATA={
 "clue": "Doctor: \"(Suspect) asked me for a herbal bath this morning, and I said no. With that cough, hot water is the last thing they need.\""
 },
 {
-"name": "Floor is drying",
+"name": "Tables at the carpenter's",
 "tags": "Carrying the banquet tables",
-"cond": "Head of household is not the Suspect; nobody else has an alibi in the Ballroom",
+"cond": "Head of household is not the Suspect",
 "form": "Witness",
 "place": "Hallway",
-"clue": "Head of household: \"Nobody carries anything into the ballroom tonight. The floor was waxed this morning, and it needs until tomorrow to dry.\""
+"clue": "Head of household: \"The banquet tables are still at the carpenter's in the village. They won't be back before tomorrow.\""
 },
 {
 "name": "No roses left",
@@ -6376,6 +6423,38 @@ const DATA={
 "form": "Witness",
 "place": "Hallway",
 "clue": "Head of household: \"This morning I saw that my maids had nothing planned for tonight. So now they're helping me prepare for the ball.\""
+},
+{
+"name": "Clouds all night",
+"tags": "Stargazing on the tower",
+"cond": "Librarian is not the Suspect",
+"form": "Witness",
+"place": "Library",
+"clue": "Librarian: \"The almanac promises thick clouds all night. Not a star to be seen.\""
+},
+{
+"name": "Traps already set",
+"tags": "Rat traps in the basement",
+"cond": "Head Guard is not the Suspect",
+"form": "Witness",
+"place": "Guards room",
+"clue": "Head Guard: \"My men set rat traps in every corner of the basement this morning.\""
+},
+{
+"name": "Lift already fixed",
+"tags": "Repairing the food lift",
+"cond": "Chef is not the Suspect",
+"form": "Witness",
+"place": "Kitchen",
+"clue": "Chef: \"The food lift was fixed last week. It runs smoother than it ever did.\""
+},
+{
+"name": "Storages already counted",
+"tags": "Counting the storages",
+"cond": "Chef is not the Suspect",
+"form": "Witness",
+"place": "Kitchen",
+"clue": "Chef: \"The Head of household counted every storage yesterday. It's all in the big book.\""
 }
 ],
 "herrings": [
@@ -6768,7 +6847,7 @@ const DATA={
 "name": "Silk cord",
 "chars": "Any but Head of household, Suspect, Victim or Witness",
 "susp": "(Witness): \"(character) was winding a long silk cord around their hand this morning.\"",
-"expl": "Head of household: \"(character) is hanging the new curtains in the small ball room for me.\"",
+"expl": "Head of household: \"(character) is hanging the new curtains in the parlor for me.\"",
 "needs": "Hands"
 },
 {
@@ -6826,6 +6905,13 @@ const DATA={
 "susp": "(Witness): \"(character) told the kitchen boys to fill the tub to the brim this morning.\"",
 "expl": "Head of household: \"(character) is soaking the old banners for the ball. I gave them the tub for the morning.\"",
 "needs": "Hands"
+},
+{
+"name": "Dusty from the storage",
+"chars": "Any but Head of household, Suspect, Victim or Witness",
+"susp": "(Witness): \"(character) came out of the second small storage this morning, covered in dust.\"",
+"expl": "Head of household: \"I sent (character) to fetch the spare candles for the ball. They're at the very back.\"",
+"needs": ""
 }
 ],
 "victimPlans": [
@@ -7360,11 +7446,12 @@ const segs=s=>String(s||'').split(/\s*;\s*/).filter(Boolean);
 const parseNeeds=s=>String(s||'').split(/\s*,\s*/).map(x=>x.trim()).filter(x=>x&&!/^none$/i.test(x));
 // ---- methods ----
 const METHODS=DATA.methods.map(m=>{const pr=m.Place.match(/^(.+?)\s+(\d+)\s*[–-]\s*(\d+)\s*\(random\)$/i);
+  const lr=!pr&&/\(random\)\s*$/i.test(m.Place)?m.Place.replace(/\s*\(random\)\s*$/i,'').split(/\s*,\s*|\s+or\s+/):null; // "A, B or C (random)": one of them per level
   const sp=tagExpr(m['Suspect tags']),vp=/tab Victim Plans|plan Sick|Has a travel plan/i.test(m['Victim tags'])?(()=>true):tagExpr(m['Victim tags']);
   const kind=/Start time of the Victim's plan/i.test(m.Time)?'plan':/random (quarter hour|time)/i.test(m.Time)?'solo':/^Where the Victim sleeps/i.test(m.Place)?'sleep':'fixed';
   const place=kind==='plan'?m.Place.replace(/\s*\(outside\)\s*$/i,''):m.Place;
   const wm=String(m.Time).match(/Between (\d+:\d+) and (\d+:\d+)/i);
-  return {name:m.Method,kind,win:wm?[hr(wm[1]),hr(wm[2])]:null,cond:m.Condition||'',time:hr(m.Time),timeTxt:m.Time,placeSpec:m.Place,places:pr?Array.from({length:+pr[3]-+pr[2]+1},(_,i)=>pr[1]+' '+(+pr[2]+i)):[place],sTags:m['Suspect tags'],vTags:m['Victim tags'],dC:CH.filter(sp),sC:CH.filter(vp)};});
+  return {name:m.Method,kind,win:wm?[hr(wm[1]),hr(wm[2])]:null,cond:m.Condition||'',time:hr(m.Time),timeTxt:m.Time,placeSpec:m.Place,places:pr?Array.from({length:+pr[3]-+pr[2]+1},(_,i)=>pr[1]+' '+(+pr[2]+i)):lr?lr:[place],sTags:m['Suspect tags'],vTags:m['Victim tags'],dC:CH.filter(sp),sC:CH.filter(vp)};});
 const timeTxtOf=h=>{const H=Math.floor(h+1e-9),Mi=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(Mi).padStart(2,'0');};
 const timeWords=h=>{const W=['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];const H=Math.floor(h+1e-9),Mi=Math.round((h-H)*60);const w=n=>W[n%12];
   const P={0:'',5:'five past ',10:'ten past ',15:'a quarter past ',20:'twenty past ',25:'twenty-five past ',30:'half past ',35:'twenty-five to ',40:'twenty to ',45:'a quarter to ',50:'ten to ',55:'five to '};
@@ -7485,7 +7572,7 @@ const motW=m=>1/(MOTFIT.get(m)||1);const alW=a=>1/Math.max(1,a.elig.length);
 // A closed room is left out of the game completely: no method, alibi, plan, clue, motive, red herring or contradiction
 // that takes place there or mentions it. Only a note on its door says it is closed.
 const ROOMS=[['Armory','armory',/\barmou?r(y|ies)\b/i],['Alchemy room','alchemy room',/\balchemy\b/i],['Study room','study',/\bstudy\b(?!\s+schedule)/i],
-  ['Library','library',/\blibrar(y|ies)\b/i],['Royal bathroom','royal bathroom',/\broyal bathroom\b/i],['Staff bathroom','staff bathroom',/\bstaff bathroom\b/i]];
+  ['Library','library',/\blibrar(y|ies)\b/i],['Infirmary','infirmary',/\binfirmar(y|ies)\b/i],['Royal bathroom','royal bathroom',/\broyal bathroom\b/i],['Staff bathroom','staff bathroom',/\bstaff bathroom\b/i]];
 let CLOSED=new Set(),CLOSEDINFO={};
 const ORIG={METHODS:[...METHODS],MCLUES:[...MCLUES],MOT:[...MOT],AL:[...AL],RH:[...RH],CS:[...CS],CG:[...CG],PLACEPOOL:[...PLACEPOOL],
   PLANS:new Map([...PLANS].map(([k,v])=>[k,[...v]])),sC:new Map(METHODS.map(M=>[M.name,M.sC])),alElig:new Map(AL.map(a=>[a,a.elig])),alVar:new Map(AL.map(a=>[a,a.variants]))};
@@ -7792,7 +7879,7 @@ const seg=document.getElementById('mseg');
 function renderMethods(){mode=-1;seg.innerHTML='<button data-m="-1" aria-pressed="true">Random method</button>'+METHODS.map((M,i)=>'<button data-m="'+i+'" aria-pressed="false">'+esc(M.name)+'</button>').join('');
   seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));nieuw();});}
 renderMethods();
-const TOGGLES=[['Armory',['Armory']],['Alchemy room',['Alchemy room']],['Study room',['Study room']],['Library',['Library']],['Bathrooms',['Royal bathroom','Staff bathroom']]];
+const TOGGLES=[['Armory',['Armory']],['Alchemy room',['Alchemy room']],['Study room',['Study room']],['Infirmary',['Infirmary']],['Bathrooms',['Royal bathroom','Staff bathroom']]];
 function renderRooms(){const html='<span class="lbl" style="align-self:center;margin-right:6px">Closed rooms:</span>'+TOGGLES.map(([k,rs])=>'<button data-r="'+esc(k)+'" aria-pressed="'+rs.every(x=>CLOSED.has(x))+'">'+esc(k)+'</button>').join('');
   ['rseg','rseg2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=html;
     el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const rs=TOGGLES.find(t=>t[0]===b.dataset.r)[1];const shut=rs.every(x=>CLOSED.has(x));rs.forEach(x=>shut?CLOSED.delete(x):CLOSED.add(x));applyClosed();renderRooms();renderMethods();nieuw();
